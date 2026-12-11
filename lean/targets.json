@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-053615-DE44-CharacteristicPolynomialRankTwoAndExteriorTracesOfTheSerpentine",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Let $M_n$ be the $n\\times n$ serpentine matrix with $(M_n)_{ij}=j+n(i-1)$ for $i$ odd and $(M_n)_{ij}=ni-j+1$ for $i$ even (rows and columns numbered $1,\\dots,n$). Put $\\varepsilon=n \\bmod 2$, $T_n=n(n^2+\\varepsilon)/2$ and $a_n=\\frac{n^2}{12}\\bigl(3(1+n^2)-2(2+n^2)\\varepsilon\\bigr)$, i.e. $a_n=n^2(n^2+1)/4$ for even $n$ and $n^2(n^2-1)/12$ for odd $n$. Let $\\bigwedge^k M_n$ be the induced linear map on the $k$-th exterior power of $\\mathbb Q^n$ (the zero space if $k>n$, with trace $0$; $\\bigwedge^0$ is the identity on a 1-dimensional space). For every $n\\ge 2$: (i) $\\det(xI_n-M_n)=x^{n-2}(x^2-T_nx-a_n)$; (ii) $\\operatorname{rank}M_n=2$; (iii) $\\operatorname{tr}\\bigwedge^k M_n$ equals $1,\\,T_n,\\,-a_n,\\,0$ for $k=0$, $k=1$, $k=2$, $k\\ge3$ respectively; (iv) $\\bigwedge^k M_n=0$ for all $k\\ge3$. In particular $|\\operatorname{tr}\\bigwedge^2M_n|=a_n$ and all higher exterior traces vanish.",
+          "title": "Characteristic polynomial, rank two and exterior traces of the serpentine matrix",
+          "value": "Spezia's 2018 result in OEIS A322277 concerned the determinant of the serpentine matrix. The two conjectures in A322844 ask for the absolute value of the second exterior trace and the vanishing of all higher ones. Knowing the full characteristic polynomial settles both and fixes the sign of the second exterior trace.\n\nEach entry splits as a row term plus a row sign times a column term, so the serpentine matrix is the product of a matrix with two columns and a matrix with two rows and passes through a 2-dimensional space. The Sylvester/Weinstein–Aronszajn identity, which states that the determinant of the identity minus a scalar multiple of the product of the two factors is unchanged when the factors are multiplied in the opposite order and the identity matrix of the original size is replaced by the two-by-two identity, then reduces the characteristic polynomial to that of the two-by-two matrix given by the reversed product, whose trace is the cubic quantity defined in the statement and whose determinant is the negative of the quartic quantity defined in the statement. Since the trace of each exterior power is a characteristic-polynomial coefficient multiplied by minus one raised to the degree of that exterior power, this gives the traces. The factorization through dimension 2 also gives rank 2 and the vanishing of every exterior power of degree three or more."
+        },
+        "zh": {
+          "statement": "设 $M_n$ 为 $n\\times n$ 蛇形矩阵：行列编号为 $1,\\dots,n$，当 $i$ 为奇数时 $(M_n)_{ij}=j+n(i-1)$，当 $i$ 为偶数时 $(M_n)_{ij}=ni-j+1$。记 $\\varepsilon=n \\bmod 2$，$T_n=n(n^2+\\varepsilon)/2$，$a_n=\\frac{n^2}{12}\\bigl(3(1+n^2)-2(2+n^2)\\varepsilon\\bigr)$，即 $n$ 为偶数时 $a_n=n^2(n^2+1)/4$，$n$ 为奇数时 $a_n=n^2(n^2-1)/12$。设 $\\bigwedge^k M_n$ 为 $\\mathbb Q^n$ 的第 $k$ 个外幂上的诱导线性映射（$k>n$ 时外幂为零空间，迹为 $0$；$\\bigwedge^0$ 为一维空间上的恒等映射）。对每个 $n\\ge 2$：(i) $\\det(xI_n-M_n)=x^{n-2}(x^2-T_nx-a_n)$；(ii) $\\operatorname{rank}M_n=2$；(iii) 当 $k=0$、$k=1$、$k=2$、$k\\ge3$ 时，$\\operatorname{tr}\\bigwedge^k M_n$ 分别等于 $1,\\,T_n,\\,-a_n,\\,0$；(iv) 对所有 $k\\ge3$，$\\bigwedge^k M_n=0$。特别地，$|\\operatorname{tr}\\bigwedge^2M_n|=a_n$，且所有更高阶外幂迹均为零。",
+          "title": "蛇形矩阵的特征多项式、秩为二及外幂迹",
+          "value": "Spezia 2018 年在 OEIS A322277 中研究了蛇形矩阵的行列式。A322844 中的两个猜想分别涉及第二外幂迹的绝对值以及所有更高阶外幂迹为零。得到完整的特征多项式即可同时解决这两个猜想，并确定第二外幂迹的符号。\n\n每个矩阵元素可分解为一个行项加上行符号与列项之积，从而蛇形矩阵是一个两列矩阵与一个两行矩阵的乘积，经过一个二维空间。Sylvester/Weinstein–Aronszajn 恒等式指出，单位矩阵减去两个因子乘积的数量倍所得矩阵的行列式，在两个因子交换相乘次序、并把原阶数的单位矩阵换成二阶单位矩阵后保持不变；利用它，特征多项式化为由反序乘积给出的二阶矩阵的特征多项式，该矩阵的迹为命题中定义的三次量，行列式为命题中定义的四次量的相反数。由于每个外幂的迹等于特征多项式的某个系数乘以负一的该外幂次数次幂，由此得到各外幂迹。经过二维空间的分解同时给出秩为 2，以及次数不小于三的所有外幂均为零。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Haobo Ma",
+          "Wenlin Zhang"
+        ],
+        "locator": "Manuscript lines 46–49, 77–81, 85, 88",
+        "path": "README.md",
+        "prior_credit": "Proved by Haobo Ma and Wenlin Zhang. The two statements were conjectured by S. Spezia in OEIS A322844. The result extends Spezia's determinant formula in A322277 (2018), and the proof uses the rectangular determinant identity (cf. Knill).",
+        "revision": "4776edc18cdf4a85c2b41b86b254e3a1cbeb9ec1",
+        "sha256": "5d4ff33dac0dff1a1bb81323fc14441a5212b54d8fbf7cae5537dab70e807458"
+      },
+      "state": "preparing",
+      "target_digest": "45e2a5c964d16dbf1c7dda4bbc1ff0a1c2f7bc08075059aba33a6a656da2b610"
+    }
+  }
 }
