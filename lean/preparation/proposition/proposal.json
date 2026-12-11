@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $M_n$ be the $n\\times n$ serpentine matrix with $(M_n)_{ij}=j+n(i-1)$ for $i$ odd and $(M_n)_{ij}=ni-j+1$ for $i$ even (rows and columns numbered $1,\\dots,n$). Put $\\varepsilon=n \\bmod 2$, $T_n=n(n^2+\\varepsilon)/2$ and $a_n=\\frac{n^2}{12}\\bigl(3(1+n^2)-2(2+n^2)\\varepsilon\\bigr)$, i.e. $a_n=n^2(n^2+1)/4$ for even $n$ and $n^2(n^2-1)/12$ for odd $n$. Let $\\bigwedge^k M_n$ be the induced linear map on the $k$-th exterior power of $\\mathbb Q^n$ (the zero space if $k>n$, with trace $0$; $\\bigwedge^0$ is the identity on a 1-dimensional space). For every $n\\ge 2$: (i) $\\det(xI_n-M_n)=x^{n-2}(x^2-T_nx-a_n)$; (ii) $\\operatorname{rank}M_n=2$; (iii) $\\operatorname{tr}\\bigwedge^k M_n$ equals $1,\\,T_n,\\,-a_n,\\,0$ for $k=0$, $k=1$, $k=2$, $k\\ge3$ respectively; (iv) $\\bigwedge^k M_n=0$ for all $k\\ge3$. In particular $|\\operatorname{tr}\\bigwedge^2M_n|=a_n$ and all higher exterior traces vanish.",
+      "id": "curated-target",
+      "lean_fragment": "import Mathlib\n\n/-- Entry of the serpentine matrix, eq. (matrix) of the source, with 1-based\nrow `i` and column `j`: `j + n(i-1)` for odd `i`, `n i - j + 1` for even `i`. -/\ndef serpEntry (n i j : ℕ) : ℤ :=\n  if i % 2 = 1 then (j : ℤ) + (n : ℤ) * ((i : ℤ) - 1) else (n : ℤ) * (i : ℤ) - (j : ℤ) + 1\n\n/-- The serpentine matrix `M_n` (Lean indices shifted by one). -/\ndef serp (n : ℕ) : Matrix (Fin n) (Fin n) ℤ := fun i j => serpEntry n (i.val + 1) (j.val + 1)\n\n/-- `ε = n mod 2`. -/\ndef serpEps (n : ℕ) : ℚ := ((n % 2 : ℕ) : ℚ)\n\n/-- `T_n = n(n^2+ε)/2`, eq. (quantities). -/\ndef serpT (n : ℕ) : ℚ := (n : ℚ) * ((n : ℚ) ^ 2 + serpEps n) / 2\n\n/-- `a_n = n^2/12 (3(1+n^2) - 2(2+n^2) ε)`, eq. (quantities). -/\ndef serpA (n : ℕ) : ℚ :=\n  (n : ℚ) ^ 2 / 12 * (3 * (1 + (n : ℚ) ^ 2) - 2 * (2 + (n : ℚ) ^ 2) * serpEps n)\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 ≤ n →\n    ((serp n).map (Int.cast : ℤ → ℚ)).charpoly =\n        Polynomial.X ^ (n - 2) *\n          (Polynomial.X ^ 2 - Polynomial.C (serpT n) * Polynomial.X - Polynomial.C (serpA n)) ∧\n    ((serp n).map (Int.cast : ℤ → ℚ)).rank = 2 ∧\n    (∀ k : ℕ,\n      LinearMap.trace ℚ (⋀[ℚ]^k (Fin n → ℚ))\n          (exteriorPower.map k (Matrix.toLin' ((serp n).map (Int.cast : ℤ → ℚ)))) =\n        if k = 0 then 1 else if k = 1 then serpT n else if k = 2 then -serpA n else 0) ∧\n    (∀ k : ℕ, 3 ≤ k →\n      exteriorPower.map k (Matrix.toLin' ((serp n).map (Int.cast : ℤ → ℚ))) = 0)\n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-4776edc18cdf4a85c2b41b86b254e3a1cbeb9ec1",
+  "reading": {
+    "en": {
+      "contribution": "Each entry splits as a row term plus a row sign times a column term, so the serpentine matrix is the product of a matrix with two columns and a matrix with two rows and passes through a 2-dimensional space. The Sylvester/Weinstein–Aronszajn identity, which states that the determinant of the identity minus a scalar multiple of the product of the two factors is unchanged when the factors are multiplied in the opposite order and the identity matrix of the original size is replaced by the two-by-two identity, then reduces the characteristic polynomial to that of the two-by-two matrix given by the reversed product, whose trace is the cubic quantity defined in the statement and whose determinant is the negative of the quartic quantity defined in the statement. Since the trace of each exterior power is a characteristic-polynomial coefficient multiplied by minus one raised to the degree of that exterior power, this gives the traces. The factorization through dimension 2 also gives rank 2 and the vanishing of every exterior power of degree three or more.",
+      "credit": "Proved by Haobo Ma and Wenlin Zhang. The two statements were conjectured by S. Spezia in OEIS A322844. The result extends Spezia's determinant formula in A322277 (2018), and the proof uses the rectangular determinant identity (cf. Knill).",
+      "motivation": "Spezia's 2018 result in OEIS A322277 concerned the determinant of the serpentine matrix. The two conjectures in A322844 ask for the absolute value of the second exterior trace and the vanishing of all higher ones. Knowing the full characteristic polynomial settles both and fixes the sign of the second exterior trace.",
+      "statement": "Let $M_n$ be the $n\\times n$ serpentine matrix with $(M_n)_{ij}=j+n(i-1)$ for $i$ odd and $(M_n)_{ij}=ni-j+1$ for $i$ even (rows and columns numbered $1,\\dots,n$). Put $\\varepsilon=n \\bmod 2$, $T_n=n(n^2+\\varepsilon)/2$ and $a_n=\\frac{n^2}{12}\\bigl(3(1+n^2)-2(2+n^2)\\varepsilon\\bigr)$, i.e. $a_n=n^2(n^2+1)/4$ for even $n$ and $n^2(n^2-1)/12$ for odd $n$. Let $\\bigwedge^k M_n$ be the induced linear map on the $k$-th exterior power of $\\mathbb Q^n$ (the zero space if $k>n$, with trace $0$; $\\bigwedge^0$ is the identity on a 1-dimensional space). For every $n\\ge 2$: (i) $\\det(xI_n-M_n)=x^{n-2}(x^2-T_nx-a_n)$; (ii) $\\operatorname{rank}M_n=2$; (iii) $\\operatorname{tr}\\bigwedge^k M_n$ equals $1,\\,T_n,\\,-a_n,\\,0$ for $k=0$, $k=1$, $k=2$, $k\\ge3$ respectively; (iv) $\\bigwedge^k M_n=0$ for all $k\\ge3$. In particular $|\\operatorname{tr}\\bigwedge^2M_n|=a_n$ and all higher exterior traces vanish.",
+      "title": "Characteristic polynomial, rank two and exterior traces of the serpentine matrix"
+    },
+    "zh": {
+      "contribution": "每个矩阵元素可分解为一个行项加上行符号与列项之积，从而蛇形矩阵是一个两列矩阵与一个两行矩阵的乘积，经过一个二维空间。Sylvester/Weinstein–Aronszajn 恒等式指出，单位矩阵减去两个因子乘积的数量倍所得矩阵的行列式，在两个因子交换相乘次序、并把原阶数的单位矩阵换成二阶单位矩阵后保持不变；利用它，特征多项式化为由反序乘积给出的二阶矩阵的特征多项式，该矩阵的迹为命题中定义的三次量，行列式为命题中定义的四次量的相反数。由于每个外幂的迹等于特征多项式的某个系数乘以负一的该外幂次数次幂，由此得到各外幂迹。经过二维空间的分解同时给出秩为 2，以及次数不小于三的所有外幂均为零。",
+      "credit": "由 Haobo Ma 与 Wenlin Zhang 证明。这两个命题由 S. Spezia 在 OEIS A322844 中猜想提出。该结果推广了 Spezia 在 A322277（2018）中的行列式公式，证明中使用了矩形行列式恒等式（参见 Knill）。",
+      "motivation": "Spezia 2018 年在 OEIS A322277 中研究了蛇形矩阵的行列式。A322844 中的两个猜想分别涉及第二外幂迹的绝对值以及所有更高阶外幂迹为零。得到完整的特征多项式即可同时解决这两个猜想，并确定第二外幂迹的符号。",
+      "statement": "设 $M_n$ 为 $n\\times n$ 蛇形矩阵：行列编号为 $1,\\dots,n$，当 $i$ 为奇数时 $(M_n)_{ij}=j+n(i-1)$，当 $i$ 为偶数时 $(M_n)_{ij}=ni-j+1$。记 $\\varepsilon=n \\bmod 2$，$T_n=n(n^2+\\varepsilon)/2$，$a_n=\\frac{n^2}{12}\\bigl(3(1+n^2)-2(2+n^2)\\varepsilon\\bigr)$，即 $n$ 为偶数时 $a_n=n^2(n^2+1)/4$，$n$ 为奇数时 $a_n=n^2(n^2-1)/12$。设 $\\bigwedge^k M_n$ 为 $\\mathbb Q^n$ 的第 $k$ 个外幂上的诱导线性映射（$k>n$ 时外幂为零空间，迹为 $0$；$\\bigwedge^0$ 为一维空间上的恒等映射）。对每个 $n\\ge 2$：(i) $\\det(xI_n-M_n)=x^{n-2}(x^2-T_nx-a_n)$；(ii) $\\operatorname{rank}M_n=2$；(iii) 当 $k=0$、$k=1$、$k=2$、$k\\ge3$ 时，$\\operatorname{tr}\\bigwedge^k M_n$ 分别等于 $1,\\,T_n,\\,-a_n,\\,0$；(iv) 对所有 $k\\ge3$，$\\bigwedge^k M_n=0$。特别地，$|\\operatorname{tr}\\bigwedge^2M_n|=a_n$，且所有更高阶外幂迹均为零。",
+      "title": "蛇形矩阵的特征多项式、秩为二及外幂迹"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-053615-DE44-CharacteristicPolynomialRankTwoAndExteriorTracesOfTheSerpentine",
+  "review_scope": {
+    "boundary_cases": "$n=0,1$ excluded (the source treats them separately: traces $1,0,0,\\dots$ and $1,1,0,\\dots$). $k>n$ included (zero space). $n=2$ included: then $x^{n-2}=1$ and charpoly is $x^2-5x-5$.",
+    "correspondence": {
+      "conclusion": "$\\det(xI_n-M_n)=x^{n-2}(x^2-T_nx-a_n)$; $\\operatorname{rank}M_n=2$; $\\operatorname{tr}\\bigwedge^kM_n=1,T_n,-a_n,0$ for $k=0,1,2,\\ge3$; $\\bigwedge^kM_n=0$ for $k\\ge3$. In particular $|\\operatorname{tr}\\bigwedge^2M_n|=a_n$ and higher traces vanish (Spezia's conjectures).",
+      "correspondence": "serpEntry reproduces eq. (matrix) exactly with 1-based indices (odd i: j+n(i-1); even i: ni-j+1, computed in ℤ so no truncated subtraction), and serpT/serpA are the source formulas in ℚ with ε = n mod 2 (sanity: a_2=5, T_2=4, M_2=[[1,2],[4,3]] with det -5). The proposition, for all n ≥ 2, asserts charpoly = X^(n-2)(X^2 - C T_n X - C a_n) (Mathlib's charpoly is det(X·I - M), and n-2 is exact since n ≥ 2), rank = 2 over ℚ, LinearMap.trace of exteriorPower.map k equal to 1, T_n, -a_n, 0 for k=0,1,2,≥3 (k > n is the zero module, trace 0, matching the source convention), and exteriorPower.map k = 0 for k ≥ 3. This is exactly Theorem 1, including the signed second trace that settles both of Spezia's conjectures; the role main_result is correct.",
+      "definitions": "Serpentine matrix $M_n$ ($n\\ge1$), rows/columns numbered $1..n$: $(M_n)_{ij}=j+n(i-1)$ if $i$ odd, $ni-j+1$ if $i$ even. $\\varepsilon=n\\bmod 2$, $T_n=n(n^2+\\varepsilon)/2$, $a_n=\\frac{n^2}{12}(3(1+n^2)-2(2+n^2)\\varepsilon)$ (= $n^2(n^2+1)/4$ for even $n$, $n^2(n^2-1)/12$ for odd $n$). $\\bigwedge^k M_n$ is the induced linear map on the $k$-th exterior power of $\\mathbb Q^n$; for $k>n$ the exterior power is the zero space (trace 0), $\\bigwedge^0$ is the identity on a 1-dimensional space.",
+      "hypotheses": "$n\\ge2$ only.",
+      "reviewer": "site-review-BhJJw1tyc9yzraxgJr8bgvAcqW9YjzGKwRB5GfnQpY8",
+      "scope": "Original curated target direct-06fa2bbb5f4ab2ae3215fb5d / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+      "source_statement": "Let $M_n$ be the $n\\times n$ serpentine matrix with $(M_n)_{ij}=j+n(i-1)$ for $i$ odd and $(M_n)_{ij}=ni-j+1$ for $i$ even (rows and columns numbered $1,\\dots,n$). Put $\\varepsilon=n \\bmod 2$, $T_n=n(n^2+\\varepsilon)/2$ and $a_n=\\frac{n^2}{12}\\bigl(3(1+n^2)-2(2+n^2)\\varepsilon\\bigr)$, i.e. $a_n=n^2(n^2+1)/4$ for even $n$ and $n^2(n^2-1)/12$ for odd $n$. Let $\\bigwedge^k M_n$ be the induced linear map on the $k$-th exterior power of $\\mathbb Q^n$ (the zero space if $k>n$, with trace $0$; $\\bigwedge^0$ is the identity on a 1-dimensional space). For every $n\\ge 2$: (i) $\\det(xI_n-M_n)=x^{n-2}(x^2-T_nx-a_n)$; (ii) $\\operatorname{rank}M_n=2$; (iii) $\\operatorname{tr}\\bigwedge^k M_n$ equals $1,\\,T_n,\\,-a_n,\\,0$ for $k=0$, $k=1$, $k=2$, $k\\ge3$ respectively; (iv) $\\bigwedge^k M_n=0$ for all $k\\ge3$. In particular $|\\operatorname{tr}\\bigwedge^2M_n|=a_n$ and all higher exterior traces vanish."
+    },
+    "dependencies": "Factorization $(M_n)_{ij}=u_i+s_iw_j$, $M_n=UV$ with $B=VU$ a $2\\times2$ matrix of trace $T_n$ and determinant $-a_n$; Sylvester/Weinstein–Aronszajn identity $\\det(I_n-tUV)=\\det(I_2-tVU)$; trace of $\\bigwedge^k$ equals sum of principal $k$-minors, i.e. $(-1)^k$ times a charpoly coefficient.",
+    "domains": "$n\\in\\mathbb N$, $n\\ge2$; $k\\in\\mathbb N$; matrix entries integers, viewed over $\\mathbb Q$; $x$ an indeterminate.",
+    "nonvacuity": "Every $n\\ge2$ is admissible; e.g. $n=2$: $M_2=\\begin{pmatrix}1&2\\\\4&3\\end{pmatrix}$, $T_2=4$, $a_2=5$, $\\det=-5$; values $a_n=0,5,6,68,50,333$ listed in the source.",
+    "preparer": "site-publication-4776edc18cdf4a85c2b41b86b254e3a1cbeb9ec1",
+    "reviewer": "site-review-BhJJw1tyc9yzraxgJr8bgvAcqW9YjzGKwRB5GfnQpY8",
+    "source_sha256": "5d4ff33dac0dff1a1bb81323fc14441a5212b54d8fbf7cae5537dab70e807458",
+    "target_digest": "45e2a5c964d16dbf1c7dda4bbc1ff0a1c2f7bc08075059aba33a6a656da2b610"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haobo Ma",
+      "Wenlin Zhang"
+    ],
+    "locator": "Manuscript lines 46–49, 77–81, 85, 88",
+    "path": "README.md",
+    "prior_credit": "Proved by Haobo Ma and Wenlin Zhang. The two statements were conjectured by S. Spezia in OEIS A322844. The result extends Spezia's determinant formula in A322277 (2018), and the proof uses the rectangular determinant identity (cf. Knill).",
+    "revision": "4776edc18cdf4a85c2b41b86b254e3a1cbeb9ec1",
+    "sha256": "5d4ff33dac0dff1a1bb81323fc14441a5212b54d8fbf7cae5537dab70e807458"
+  },
+  "source_digest": "5d4ff33dac0dff1a1bb81323fc14441a5212b54d8fbf7cae5537dab70e807458",
+  "sources": {
+    "README.md": {
+      "sha256": "5d4ff33dac0dff1a1bb81323fc14441a5212b54d8fbf7cae5537dab70e807458"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Entry of the serpentine matrix, eq. (matrix) of the source, with 1-based\nrow `i` and column `j`: `j + n(i-1)` for odd `i`, `n i - j + 1` for even `i`. -/\ndef serpEntry (n i j : ℕ) : ℤ :=\n  if i % 2 = 1 then (j : ℤ) + (n : ℤ) * ((i : ℤ) - 1) else (n : ℤ) * (i : ℤ) - (j : ℤ) + 1\n\n/-- The serpentine matrix `M_n` (Lean indices shifted by one). -/\ndef serp (n : ℕ) : Matrix (Fin n) (Fin n) ℤ := fun i j => serpEntry n (i.val + 1) (j.val + 1)\n\n/-- `ε = n mod 2`. -/\ndef serpEps (n : ℕ) : ℚ := ((n % 2 : ℕ) : ℚ)\n\n/-- `T_n = n(n^2+ε)/2`, eq. (quantities). -/\ndef serpT (n : ℕ) : ℚ := (n : ℚ) * ((n : ℚ) ^ 2 + serpEps n) / 2\n\n/-- `a_n = n^2/12 (3(1+n^2) - 2(2+n^2) ε)`, eq. (quantities). -/\ndef serpA (n : ℕ) : ℚ :=\n  (n : ℚ) ^ 2 / 12 * (3 * (1 + (n : ℚ) ^ 2) - 2 * (2 + (n : ℚ) ^ 2) * serpEps n)\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 ≤ n →\n    ((serp n).map (Int.cast : ℤ → ℚ)).charpoly =\n        Polynomial.X ^ (n - 2) *\n          (Polynomial.X ^ 2 - Polynomial.C (serpT n) * Polynomial.X - Polynomial.C (serpA n)) ∧\n    ((serp n).map (Int.cast : ℤ → ℚ)).rank = 2 ∧\n    (∀ k : ℕ,\n      LinearMap.trace ℚ (⋀[ℚ]^k (Fin n → ℚ))\n          (exteriorPower.map k (Matrix.toLin' ((serp n).map (Int.cast : ℤ → ℚ)))) =\n        if k = 0 then 1 else if k = 1 then serpT n else if k = 2 then -serpA n else 0) ∧\n    (∀ k : ℕ, 3 ≤ k →\n      exteriorPower.map k (Matrix.toLin' ((serp n).map (Int.cast : ℤ → ℚ))) = 0)\n",
+    "state": "preparing",
+    "target_digest": "45e2a5c964d16dbf1c7dda4bbc1ff0a1c2f7bc08075059aba33a6a656da2b610"
+  },
+  "target_id": "proposition"
+}
